@@ -1,0 +1,144 @@
+{
+  "display_name": "大学生进步Agnet",
+  "repository": "XIaoyangneoxjyy/college-progress-agent",
+  "description": "面向大学生学习、创作与开发的技能库；15 个技能，可交给本地 Agnet 自动部署。",
+  "skill_count": 15,
+  "updated": "2026-12-06",
+  "skills": [
+    {
+      "name": "adobe-master",
+      "path": "skills/adobe-master",
+      "entrypoint": "SKILL.md",
+      "description": "Adobe 全家桶真机熟练操作技能。当用户点名要求用 Photoshop、Illustrator、Premiere Pro、After Effects、Lightroom、InDesign、Audition、Animate、XD、Acrobat 等 Adobe 软件完成任务（\"用 PS 修图/抠图/调色\"、\"用 PR 剪辑/加字幕/导出\"、\"用 AE 做动效\"、\"改一下这个 psd/prproj/aep 工程\"），或交付物必须是 Adobe 原生格式（.psd/.prproj/.aep/.ai 工程文件）时使用。通过 Windows 桌面自动化（computer_use_tool plane=cu）真机操作软件：打开、菜单、快捷键、面板、导出、验证。注意分工：批量图像/视频处理优先用 byted-mediakit 系列与 image_edit/image_gen，只有点名 Adobe、要工程文件或必须 Adobe 特有功能时才动真机软件。",
+      "summary": "用 Adobe 全家桶做真机修图、剪辑、动效和工程文件交付",
+      "category": "设计与 Adobe",
+      "source": "自建/官方文档参考"
+    },
+    {
+      "name": "apk-packaging",
+      "path": "skills/apk-packaging",
+      "entrypoint": "SKILL.md",
+      "description": "将 H5/Web 项目打包为可安装的 Android APK（安卓安装包）。当用户提供 H5 作品、网页项目、静态站点（本地目录 / ZIP 压缩包 / 网页链接 / 前端工程源码），并要求输出 APK、\"打包成App\"、\"生成安卓安装包\"、或需要在手机上运行的 H5 应用时使用。支持两种运行模式：本地资源模式（H5 离线打包进 APK）与远程 URL 模式（APK 加载在线网页）。自动检测并下载安装缺失的构建工具链（JDK 17 / Android SDK / Gradle），生成 WebView 壳工程，配置应用名 / 包名 / 图标 / 版本，构建并验证 APK。",
+      "summary": "把 H5/网页项目打包成 Android APK",
+      "category": "安卓打包",
+      "source": "自建"
+    },
+    {
+      "name": "apk-to-harmony",
+      "path": "skills/apk-to-harmony",
+      "entrypoint": "SKILL.md",
+      "description": "安卓转纯血鸿蒙迁移专家：把安卓单机/轻量应用迁移为 HarmonyOS NEXT（纯血鸿蒙）应用。当用户需要将 Android 应用（含 APK 或安卓源码工程）改造为鸿蒙 NEXT 应用，评估迁移可行性，使用华为官方迁移工具/鸿蒙内置智能体转换工程，适配 ArkTS/Stage 模型/API，构建 .hap 包并在模拟器或真机验证，或解决迁移中报错时使用。核心前提：HarmonyOS NEXT 不兼容 APK，必须源码级迁移；单机、轻量、无 GMS、无复杂 SDK 的应用迁移成功率最高。",
+      "summary": "安卓应用源码级迁移到 HarmonyOS NEXT",
+      "category": "鸿蒙迁移",
+      "source": "自建/官方文档参考"
+    },
+    {
+      "name": "force-uninstaller",
+      "path": "skills/force-uninstaller",
+      "entrypoint": "SKILL.md",
+      "description": "强制卸载指定程序并删除残留文件、清除该程序占用的注册表项。当用户要求卸载/删除某个已安装软件、强制卸载、卸载不干净、清理软件残留文件、删除软件注册表项、卸载后仍有文件占空间时使用。安全设计：系统组件黑名单拒绝卸载、注册表删除前自动导出备份、残留目录默认进回收站、必须用户确认。",
+      "summary": "强制卸载 Windows 软件并清理残留",
+      "category": "Windows 维护",
+      "source": "自建"
+    },
+    {
+      "name": "h5-design-studio",
+      "path": "skills/h5-design-studio",
+      "entrypoint": "SKILL.md",
+      "description": "接入墨刀、人人秀等主流在线H5设计平台，支持通过浏览器自动化直接操作平台制作H5作品，或参考平台设计模式自主生成H5页面代码。适用于：(1) 用户要求用墨刀/人人秀/兔展/初页等平台制作H5、活动页、营销页、邀请函、宣传页；(2) 用户要求制作H5作品但未指定平台时，根据需求推荐并使用合适平台；(3) 用户要求参考主流H5平台风格自主生成H5 HTML代码；(4) 用户需要批量创建、编辑、导出H5页面。当用户提到H5、墨刀、人人秀、兔展、活动页面、邀请函、宣传H5、H5作品时触发本技能。",
+      "summary": "制作 H5 活动页、邀请函、宣传页",
+      "category": "H5 设计",
+      "source": "自建/平台规范参考"
+    },
+    {
+      "name": "harmony-hdstabs-floating-material",
+      "path": "skills/harmony-hdstabs-floating-material",
+      "entrypoint": "SKILL.md",
+      "description": "在 HarmonyOS ArkUI 中把 HdsTabs 配成悬浮 Dock，并在 barFloatingStyle.systemMaterialEffect 里选择 materialType（ADAPTIVE/IMMERSIVE）与 materialLevel（EXQUISITE/GENTLE/SMOOTH）。用于鸿蒙底部导航、系统材质玻璃、深浅色 Dock、HDS 悬浮栏调参。触发词：HdsTabs、barFloatingStyle、systemMaterialEffect、materialType、materialLevel、鸿蒙悬浮 Dock。",
+      "summary": "HarmonyOS HdsTabs 悬浮 Dock 与系统材质玻璃",
+      "category": "鸿蒙 UI",
+      "source": "自建/官方文档参考"
+    },
+    {
+      "name": "hbuilderx-master",
+      "path": "skills/hbuilderx-master",
+      "entrypoint": "SKILL.md",
+      "description": "HBuilder X 顶级技术：面向 DCloud HBuilder X IDE 的一站式开发助手。当用户需要了解 HBuilder X 软件功能、创建与管理项目（H5/uni-app/小程序/App）、编写与调试代码（智能提示、真机调试、控制台报错）、开发 uni-app 跨端应用（条件编译、常用 API、生命周期）、制作 H5 作品（动画、交互、适配、音乐、翻页）、云端打包发布（生成 APK/ipa、发行 H5），或排查 HBuilder X 常见问题（真机连不上、插件装不上、编译报错）时使用。",
+      "summary": "HBuilder X 开发、调试和云打包",
+      "category": "HBuilder X",
+      "source": "自建/官方文档参考"
+    },
+    {
+      "name": "jianying-editor",
+      "path": "skills/jianying-editor",
+      "entrypoint": "SKILL.md",
+      "description": "剪映剪辑师：面向剪映（JianYing/CapCut）视频剪辑的全能助手。当用户需要设计视频剪辑方案（分镜脚本、剪辑结构、节奏卡点、转场与BGM搭配），或询问剪映内具体效果怎么做（转场、蒙版、关键帧、字幕、调色、音效、画中画、变速、抠像、特效等），或需要剪辑参数推荐（字幕样式、调色参数、时长、导出设置）时使用。适用于短视频、Vlog、口播、卡点视频、宣传片、作业作品、H5配套视频等剪辑场景。",
+      "summary": "剪映分镜、剪辑、字幕、调色和导出",
+      "category": "视频剪辑",
+      "source": "自建/官方文档参考"
+    },
+    {
+      "name": "liquid-glass-ui",
+      "path": "skills/liquid-glass-ui",
+      "entrypoint": "SKILL.md",
+      "description": "\"【液态玻璃UI效果】做苹果iOS26那种液态玻璃、毛玻璃、Q弹质感的UI界面。用户说'液态玻璃效果'、'毛玻璃卡片'、'玻璃质感按钮'、'iOS26风格UI'、'玻璃拟态'、'Q弹玻璃效果'时用。支持半透明折射、边缘高光、鼠标跟随变形、背景模糊、卡片悬浮效果。做H5活动页、APP首页、炫酷官网、玻璃质感按钮/卡片/导航栏时用。\"",
+      "summary": "液态玻璃、毛玻璃、折射高光 UI",
+      "category": "前端 UI",
+      "source": "自建/通用前端写法"
+    },
+    {
+      "name": "m3e-canvas-designer",
+      "path": "skills/m3e-canvas-designer",
+      "entrypoint": "SKILL.md",
+      "description": "\"【界面草图设计工具】拖拽组件画App界面原型，一键生成AI写代码提示词。用户说'画界面'、'设计UI'、'做个原型'、'Material Design风格页面'、'生成前端提示词'时用。拖按钮/卡片/导航栏排版，连多页面跳转，导出中文描述给Cursor/Claude Code直接生成代码。做H5页面、安卓APP界面、小程序UI设计时用。\"",
+      "summary": "Material 3 界面草图与 AI 编码提示词；参考 lnkiai/m3e-canvas（MIT）",
+      "category": "界面原型",
+      "source": "参考开源（MIT）"
+    },
+    {
+      "name": "r3f-3d-web",
+      "path": "skills/r3f-3d-web",
+      "entrypoint": "SKILL.md",
+      "description": "\"【网页3D特效开发】用 React Three Fiber 在网页里做3D效果、3D模型展示、3D交互动画。用户说'网页加个3D效果'、'做个3D产品展示'、'Three.js网页'、'3D模型旋转'、'炫酷3D首页'、'3D交互H5'时用。支持3D模型加载、鼠标拖拽旋转、光影材质、动画交互、粒子效果。做H5活动页、产品展示页、炫酷官网首页、3D数据可视化时用。\"",
+      "summary": "React Three Fiber 网页 3D 交互",
+      "category": "前端 3D",
+      "source": "自建/通用前端写法"
+    },
+    {
+      "name": "safe-junk-cleaner",
+      "path": "skills/safe-junk-cleaner",
+      "entrypoint": "SKILL.md",
+      "description": "安全清理 Windows 电脑 C盘/D盘垃圾：系统缓存、临时文件、浏览器缓存、软件日志、D盘下载目录中的长期未使用垃圾，全程安全过滤，绝不删除用户资料/程序/软件配置。当用户要求清理磁盘垃圾、释放磁盘空间、清理C盘D盘缓存/临时文件/浏览器缓存/软件日志/下载目录垃圾，且要求（或隐含要求）不能误删个人文件时使用。Use when the user asks to clean junk on Windows C/D drives (temp files, system cache, browser cache, software logs, download-folder junk) safely without ever deleting personal files, and wants a scan report + confirmed cleanup + cleanup log.",
+      "summary": "安全清理 Windows C/D 盘垃圾",
+      "category": "Windows 维护",
+      "source": "自建"
+    },
+    {
+      "name": "shader-gradient-bg",
+      "path": "skills/shader-gradient-bg",
+      "entrypoint": "SKILL.md",
+      "description": "\"【动态渐变背景】做炫酷的流动渐变背景、动态极光背景、Mesh渐变、shader渐变效果。用户说'渐变背景'、'动态渐变'、'极光背景'、'Mesh渐变'、'炫酷首页背景'、'流动渐变'、'多彩渐变动画'时用。支持多色流动、鼠标交互、自动动画、玻璃拟态搭配。做H5活动页、APP登录页、官网首屏、炫酷卡片背景、渐变按钮时用。\"",
+      "summary": "动态渐变、极光、Mesh 背景",
+      "category": "前端 UI",
+      "source": "自建/通用前端写法"
+    },
+    {
+      "name": "video-script-master",
+      "path": "skills/video-script-master",
+      "entrypoint": "SKILL.md",
+      "description": "视频脚本全能工作台：从视频中提取脚本、模仿参考脚本风格、生成顶级脚本、脚本美化润色、脚本续写与原创脚本写作。当用户要求「提取视频脚本、把视频转成脚本/文案、仿写/模仿某脚本、生成顶级脚本、写脚本、编脚本、写视频文案/口播词/分镜脚本、美化/润色/优化脚本、续写脚本、根据视频内容总结脚本」时使用。覆盖抖音/快手/B站/视频号等平台的短剧、口播、种草带货、知识科普、Vlog、直播切片等体裁。",
+      "summary": "视频脚本提取、仿写、润色和续写",
+      "category": "视频脚本",
+      "source": "自建"
+    },
+    {
+      "name": "wps-allrounder",
+      "path": "skills/wps-allrounder",
+      "entrypoint": "SKILL.md",
+      "description": "WPS全能手：面向 WPS Office 全家桶（WPS文字/表格/演示/PDF）的一站式助手。当用户需要 WPS 文字排版与文档写作（论文、报告、简历、公文格式、目录、页眉页脚、样式），WPS 表格处理（公式函数、筛选排序、数据透视、图表、打印），WPS 演示设计（幻灯片制作、动画、模板套用、放映设置），WPS PDF 操作（格式转换、合并拆分、编辑、加密），或需要通用排版规范与参数推荐（字体字号、行距、页边距、标题层级、常见文档模板）时使用。",
+      "summary": "WPS 文字/表格/演示/PDF 全场景",
+      "category": "办公",
+      "source": "自建/官方文档参考"
+    }
+  ]
+}

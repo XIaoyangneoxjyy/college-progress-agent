@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace '%%APPLICATION_ID%%'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "%%APPLICATION_ID%%"
+        minSdk 24
+        targetSdk 34
+        versionCode %%VERSION_CODE%%
+        versionName "%%VERSION_NAME%%"
+    }
+
+    signingConfigs {
+        release {
+            def ks = file("$rootDir/release.keystore")
+            if (ks.exists()) {
+                storeFile ks
+                storePassword "doubao2026"
+                keyAlias "h5app"
+                keyPassword "doubao2026"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

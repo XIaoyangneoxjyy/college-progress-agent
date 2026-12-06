@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>H5作品</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        .swiper-slide {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ===== 第1屏：封面 ===== */
+        .slide-cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+        .cover-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .cover-subtitle {
+            font-size: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition-delay: 0.2s;
+        }
+        .cover-arrow {
+            position: absolute;
+            bottom: 60px;
+            font-size: 24px;
+            animation: bounce 2s infinite;
+        }
+
+        /* ===== 第2屏：内容页 ===== */
+        .slide-content {
+            background: #f8f9fa;
+            padding: 60px 40px;
+        }
+        .content-title {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        .content-text {
+            font-size: 26px;
+            color: #666;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition-delay: 0.2s;
+        }
+        .content-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            opacity: 0;
+            transform: translateY(30px);
+            transition-delay: 0.4s;
+        }
+
+        /* ===== 第3屏：结束页 ===== */
+        .slide-end {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+        .end-title {
+            font-size: 42px;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        .end-text {
+            font-size: 24px;
+            opacity: 0;
+            transition-delay: 0.3s;
+        }
+
+        /* ===== 动画效果 ===== */
+        .swiper-slide-active .cover-title,
+        .swiper-slide-active .cover-subtitle {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+        .swiper-slide-active .content-title,
+        .swiper-slide-active .content-text,
+        .swiper-slide-active .content-card {
+            opacity: 1;
+            transform: translateX(0) translateY(0);
+            transition: all 0.6s ease-out;
+        }
+        .swiper-slide-active .end-title,
+        .swiper-slide-active .end-text {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* 分页器样式 */
+        .swiper-pagination {
+            position: absolute;
+            right: 20px !important;
+            left: auto !important;
+            top: 50% !important;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .swiper-pagination-bullet {
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.5);
+            opacity: 1;
+        }
+        .swiper-pagination-bullet-active {
+            background: #fff;
+            width: 8px;
+            height: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- 第1屏：封面 -->
+            <div class="swiper-slide slide-cover">
+                <h1 class="cover-title">H5作品标题</h1>
+                <p class="cover-subtitle">副标题 · 2026</p>
+                <div class="cover-arrow">↓ 向上滑动</div>
+            </div>
+
+            <!-- 第2屏：内容页 -->
+            <div class="swiper-slide slide-content">
+                <h2 class="content-title">内容标题</h2>
+                <p class="content-text">
+                    这里是内容描述文字。参考人人秀、墨刀等H5平台的设计规范，
+                    正文行高设为1.8倍，保证阅读舒适度。
+                </p>
+                <div class="content-card">
+                    <p class="content-text" style="margin-top: 0;">
+                        卡片内容区域，可以放置图片、文字列表等信息。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 第3屏：结束页 -->
+            <div class="swiper-slide slide-end">
+                <h2 class="end-title">感谢观看</h2>
+                <p class="end-text">—— 谢谢 ——</p>
+            </div>
+        </div>
+
+        <!-- 分页器 -->
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.swiper', {
+            direction: 'vertical',
+            loop: false,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            on: {
+                slideChange: function () {
+                    // 每次切换时重新触发动画
+                    console.log('切换到第' + (this.activeIndex + 1) + '屏');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

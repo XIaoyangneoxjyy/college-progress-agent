@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>活动促销H5</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .swiper { width: 100%; height: 100%; }
+        .swiper-slide {
+            width: 100%; height: 100%;
+            position: relative; overflow: hidden;
+        }
+
+        /* ===== 第1屏：活动封面 ===== */
+        .slide-hero {
+            background: linear-gradient(180deg, #ff6b6b 0%, #ee5a24 100%);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            color: #fff; text-align: center;
+        }
+        .hero-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 24px; border-radius: 20px;
+            font-size: 20px; margin-bottom: 30px;
+            opacity: 0; transform: translateY(20px);
+        }
+        .hero-title {
+            font-size: 56px; font-weight: bold;
+            margin-bottom: 16px;
+            opacity: 0; transform: translateY(20px);
+            transition-delay: 0.15s;
+        }
+        .hero-subtitle {
+            font-size: 26px; opacity: 0;
+            transform: translateY(20px);
+            transition-delay: 0.3s;
+        }
+        .hero-date {
+            position: absolute; bottom: 100px;
+            font-size: 22px; opacity: 0;
+            transition-delay: 0.5s;
+        }
+
+        /* ===== 第2屏：活动内容 ===== */
+        .slide-info {
+            background: #fff; padding: 60px 40px;
+        }
+        .info-title {
+            font-size: 36px; color: #333;
+            margin-bottom: 40px; text-align: center;
+            opacity: 0; transform: translateY(20px);
+        }
+        .info-item {
+            display: flex; align-items: flex-start;
+            margin-bottom: 30px;
+            opacity: 0; transform: translateX(-20px);
+        }
+        .info-item:nth-child(2) { transition-delay: 0.15s; }
+        .info-item:nth-child(3) { transition-delay: 0.3s; }
+        .info-item:nth-child(4) { transition-delay: 0.45s; }
+        .info-icon {
+            width: 60px; height: 60px;
+            background: #ff6b6b; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 28px;
+            margin-right: 20px; flex-shrink: 0;
+        }
+        .info-content h3 {
+            font-size: 28px; color: #333; margin-bottom: 8px;
+        }
+        .info-content p {
+            font-size: 24px; color: #999; line-height: 1.5;
+        }
+
+        /* ===== 第3屏：优惠福利 ===== */
+        .slide-prize {
+            background: linear-gradient(180deg, #fff5f5 0%, #ffe8e8 100%);
+            padding: 60px 40px;
+        }
+        .prize-title {
+            font-size: 36px; color: #ee5a24;
+            text-align: center; margin-bottom: 40px;
+            opacity: 0; transform: scale(0.9);
+        }
+        .prize-card {
+            background: #fff; border-radius: 16px;
+            padding: 30px; margin-bottom: 20px;
+            display: flex; align-items: center;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.1);
+            opacity: 0; transform: translateY(20px);
+        }
+        .prize-card:nth-child(2) { transition-delay: 0.15s; }
+        .prize-card:nth-child(3) { transition-delay: 0.3s; }
+        .prize-card:nth-child(4) { transition-delay: 0.45s; }
+        .prize-amount {
+            font-size: 40px; font-weight: bold;
+            color: #ee5a24; margin-right: 20px;
+        }
+        .prize-desc h4 {
+            font-size: 26px; color: #333; margin-bottom: 4px;
+        }
+        .prize-desc p {
+            font-size: 20px; color: #999;
+        }
+
+        /* ===== 第4屏：报名按钮 ===== */
+        .slide-signup {
+            background: linear-gradient(180deg, #ee5a24 0%, #c0392b 100%);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            color: #fff;
+        }
+        .signup-title {
+            font-size: 40px; margin-bottom: 50px;
+            opacity: 0; transform: translateY(20px);
+        }
+        .signup-btn {
+            background: #fff; color: #ee5a24;
+            font-size: 28px; font-weight: bold;
+            padding: 20px 80px; border-radius: 50px;
+            border: none; cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            opacity: 0; transform: scale(0.9);
+            transition-delay: 0.2s;
+            animation: pulse 2s infinite;
+        }
+        .signup-note {
+            margin-top: 30px; font-size: 20px;
+            opacity: 0.7;
+            transition-delay: 0.4s;
+        }
+
+        /* 动画触发 */
+        .swiper-slide-active .hero-badge,
+        .swiper-slide-active .hero-title,
+        .swiper-slide-active .hero-subtitle,
+        .swiper-slide-active .hero-date {
+            opacity: 1; transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+        .swiper-slide-active .info-title,
+        .swiper-slide-active .info-item {
+            opacity: 1; transform: translateY(0) translateX(0);
+            transition: all 0.6s ease-out;
+        }
+        .swiper-slide-active .prize-title,
+        .swiper-slide-active .prize-card {
+            opacity: 1; transform: scale(1) translateY(0);
+            transition: all 0.6s ease-out;
+        }
+        .swiper-slide-active .signup-title,
+        .swiper-slide-active .signup-btn,
+        .swiper-slide-active .signup-note {
+            opacity: 1; transform: scale(1) translateY(0);
+            transition: all 0.6s ease-out;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 6px 30px rgba(255,255,255,0.4); }
+            100% { box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+        }
+
+        .swiper-pagination {
+            right: 20px !important; left: auto !important;
+            top: 50% !important; transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .swiper-pagination-bullet {
+            width: 8px; height: 8px;
+            background: rgba(255,255,255,0.5); opacity: 1;
+        }
+        .swiper-pagination-bullet-active {
+            background: #fff; height: 20px; border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- 第1屏：活动封面 -->
+            <div class="swiper-slide slide-hero">
+                <div class="hero-badge">限时活动</div>
+                <h1 class="hero-title">狂欢大促</h1>
+                <p class="hero-subtitle">全场低至5折 · 限时3天</p>
+                <div class="hero-date">活动时间：10月20日 - 10月22日</div>
+            </div>
+
+            <!-- 第2屏：活动内容 -->
+            <div class="swiper-slide slide-info">
+                <h2 class="info-title">活动亮点</h2>
+                <div class="info-item">
+                    <div class="info-icon">🎁</div>
+                    <div class="info-content">
+                        <h3>超值优惠</h3>
+                        <p>全场商品低至5折起，满减优惠叠加使用</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🚚</div>
+                    <div class="info-content">
+                        <h3>包邮配送</h3>
+                        <p>活动期间全场包邮，极速发货</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🎊</div>
+                    <div class="info-content">
+                        <h3>抽奖福利</h3>
+                        <p>下单即可参与抽奖，100%中奖</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第3屏：优惠福利 -->
+            <div class="swiper-slide slide-prize">
+                <h2 class="prize-title">优惠券领取</h2>
+                <div class="prize-card">
+                    <div class="prize-amount">¥50</div>
+                    <div class="prize-desc">
+                        <h4>满200可用</h4>
+                        <p>新用户专享券</p>
+                    </div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-amount">¥100</div>
+                    <div class="prize-desc">
+                        <h4>满500可用</h4>
+                        <p>全场通用券</p>
+                    </div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-amount">¥200</div>
+                    <div class="prize-desc">
+                        <h4>满1000可用</h4>
+                        <p>会员专享券</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第4屏：报名 -->
+            <div class="swiper-slide slide-signup">
+                <h2 class="signup-title">立即参与活动</h2>
+                <button class="signup-btn">立即报名</button>
+                <p class="signup-note">已有1234人参与</p>
+            </div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+        new Swiper('.swiper', {
+            direction: 'vertical',
+            loop: false,
+            pagination: { el: '.swiper-pagination', clickable: true }
+        });
+    </script>
+</body>
+</html>
